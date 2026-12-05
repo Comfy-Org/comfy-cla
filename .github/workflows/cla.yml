@@ -40,7 +40,11 @@ jobs:
             echo "Failed to fetch pull request commits" >&2
             exit 1
           fi
-          others=$(printf '%s\n' "$commit_authors" | sort -u | grep -vix "${PR_AUTHOR}" | paste -sd, -)
+          # Drop any name containing ',' or '*': the action splits the allowlist on ',' and treats '*'
+          # as a wildcard, so a git author name like '*' would otherwise exempt everyone, including
+          # the PR author. A dropped name is asked to sign instead (fails safe).
+          others=$(printf '%s\n' "$commit_authors" | sort -u | grep -vix "${PR_AUTHOR}" \
+            | grep -vE '[,*]' | paste -sd, - || true)
           if [ -n "$others" ]; then
             echo "allowlist=${BASE_ALLOWLIST},${others}" >> "$GITHUB_OUTPUT"
           else
