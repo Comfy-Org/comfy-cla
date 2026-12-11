@@ -4783,6 +4783,14 @@
       "created_at": "2026-12-11T16:32:08Z",
       "repoId": 589831718,
       "pullRequestNo": 18377
+    },
+    {
+      "name": "luca-nardelli",
+      "id": 6215162,
+      "comment_id": 7629410152,
+      "created_at": "2026-12-11T17:47:50Z",
+      "repoId": 589831718,
+      "pullRequestNo": 18381
     }
   ]
 }
