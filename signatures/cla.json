@@ -4871,6 +4871,14 @@
       "created_at": "2026-12-12T23:48:54Z",
       "repoId": 814403270,
       "pullRequestNo": 25485
+    },
+    {
+      "name": "k-troska",
+      "id": 34779313,
+      "comment_id": 7669823867,
+      "created_at": "2026-12-13T09:33:26Z",
+      "repoId": 589831718,
+      "pullRequestNo": 18031
     }
   ]
 }
